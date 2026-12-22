@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Back to TradeSwipe</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Trade<span>Swipe</span></a>
+</header>
+<main>
+  <!-- Stripe sends people here after paying, setting up payouts or changing plan. The message depends on the link. -->
+  <h1 id="title">All done</h1>
+  <p class="lede" id="msg">You can close this page and go back to the TradeSwipe app.</p>
+  <p><a class="button" href="tradeswipe://">Open TradeSwipe</a></p>
+  <p style="color:var(--muted);font-size:15px">If the button doesn't work, just switch back to the app. Everything's saved.</p>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var t = document.getElementById('title'), m = document.getElementById('msg');
+    if (q.get('onboarding') === 'done') { t.textContent = 'Payout details sent'; m.textContent = 'Stripe is checking your details. Once they’re approved, job payments go straight to your bank.'; }
+    else if (q.get('onboarding') === 'retry') { t.textContent = 'Payout setup wasn’t finished'; m.textContent = 'Go back to the app and tap Set up payouts to pick up where you left off.'; }
+    else if (q.get('cancelled')) { t.textContent = 'Payment cancelled'; m.textContent = 'No money was taken. You can pay from the job chat whenever you’re ready.'; }
+    else if (q.get('job')) { t.textContent = 'Payment received'; m.textContent = 'Thanks! We’re holding the money safely until the job’s done. Go back to the app to follow the job.'; }
+    else if (q.get('plan') === 'cancelled') { t.textContent = 'No changes made'; m.textContent = 'Your plan hasn’t changed and you haven’t been charged.'; }
+    else if (q.get('plan')) { t.textContent = 'Plan updated'; m.textContent = 'Your new plan is active. Go back to the app to see it.'; }
+  })();
+</script>
+</body>
+</html>
